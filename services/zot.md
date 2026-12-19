@@ -20,16 +20,11 @@ zot 由 Flux 管理。
 
 | 入口 | 用途 | 认证 |
 |---|---|---|
-| `zot.lab.ddupan.top` | 内网拉取镜像或制品；浏览器 UI | 匿名只读；UI 用 iam-login 登录 |
-| `zot-push.lab.ddupan.top` | 鉴权访问及已授权发布 | SPIRE JWT-SVID，issuer 为 `https://spire-oidc.ddupan.top`，audience 为 `zot`；写权限按 SPIFFE ID 和 repository 分配 |
+| `zot.lab.ddupan.top` | 拉取、推送、浏览器 UI | 拉取匿名只读；推送用 SPIRE JWT-SVID，issuer 为 `https://spire-oidc.ddupan.top`，audience 为 `zot`，写权限按 SPIFFE ID 和 repository 分配；UI 用 iam-login 登录 |
 
-旧名 `zot.ad.ddupan.top`、`zot-push.ad.ddupan.top` 仍由同一 HTTPRoute 服务，引用中的镜像内容与 digest 不变；
-各发布方在自己的下一次发版时改用 lab 名，全部改完后才会移除 ad 名。
-新配置一律用 lab 名。两个域名现在指向同一个 `zot` 实例（原 `zot-reader` 已不挂路由），匿名拉取经
-`oci-token-server` 签发只读 token。
+旧名 `zot.ad`、`zot-push.ad`、`zot-push.lab` 已停用，不要再用。匿名拉取经 `oci-token-server` 签发只读 token。
 
-需要到 LAN 的路由与内网 DNS。例如推送 `zot-push.lab.ddupan.top/team/image:tag` 后，可从
-`zot.lab.ddupan.top/team/image:tag` 拉取，无需再复制一份镜像。
+需要到 LAN 的路由与内网 DNS。推送和拉取用同一个引用，例如 `zot.lab.ddupan.top/team/image:tag`。
 
 `https://zot.lab.ddupan.top/` 是 zot 自带 UI，经 [iam-login](iam-login.md) 登录；`platform-admins` 组为
 `adminPolicy`，其他已登录用户按各仓库 `defaultPolicy` 只读。zot 重启后需要重新登录。
@@ -72,9 +67,9 @@ crane pull zot.lab.ddupan.top/verification/anonymous-spire:smoke image.tar --for
   : "${ZOT_JWT:?workflow 必须先取得 aud=zot 的 JWT-SVID}"
   export DOCKER_CONFIG="$(mktemp -d)"
   trap 'rm -rf -- "$DOCKER_CONFIG"' EXIT
-  printf '%s' "$ZOT_JWT" | crane auth login zot-push.lab.ddupan.top \
+  printf '%s' "$ZOT_JWT" | crane auth login zot.lab.ddupan.top \
     --username zot --password-stdin
-  crane push image.tar zot-push.lab.ddupan.top/team/image:tag
+  crane push image.tar zot.lab.ddupan.top/team/image:tag
 )
 unset ZOT_JWT
 ```

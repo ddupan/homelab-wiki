@@ -28,7 +28,7 @@
 | [homepage](homepage.md) | 所有应用的起始页 | `home.lab.ddupan.top` | 配置；2026-11-03 上线 | `apps/homepage/README.md` | 未现场验证 |
 | [e5renew](e5renew.md) | 外部项目 e5renew 的 homelab 部署（仅部署与依赖） | `e5renew.ddupan.top`（Cloudflare Tunnel） | 配置：Flux + pg-prod 租户 | `apps/e5renew/README.md` | Entra secret 到期时间未核对 |
 | [research-auto](research-auto.md) | 外部项目 research-auto 的 homelab 部署（仅部署与依赖） | Tailscale LoadBalancer（主机名未记录） | 配置：Flux + pg-prod 租户 | `apps/research-auto/README.md` | 入口主机名、PVC/S3 备份未记录 |
-| [zot](zot.md) | OCI 镜像与制品仓库 | `zot.lab.ddupan.top / zot-push.lab.ddupan.top`（ad 名称过渡保留） | 配置；issuer `spire-oidc.ddupan.top` | `apps/zot/README.md` | publisher 全部切到 lab 后退役 ad 名称 |
+| [zot](zot.md) | OCI 镜像与制品仓库 | `zot.lab.ddupan.top` | 配置；issuer `spire-oidc.ddupan.top` | `apps/zot/README.md` |  |
 
 ## 平台
 
